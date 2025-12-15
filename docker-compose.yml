@@ -1,0 +1,35 @@
+version: "3.9"
+services:
+    bbdd:
+        image: mariadb:latest
+        restart: always
+        volumes:
+            - bmkmariadb:/var/lib/mysql
+        container_name: mysqlbmk
+        environment:
+            - MARIADB_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD}
+            - MARIADB_DATABASE=${MARIADB_DATABASE}
+            - MARIADB_USER=${MARIADB_USER}
+            - MARIADB_PASSWORD=${MARIADB_PASSWORD}
+        networks:
+            - backend-bookmedik
+        expose:
+            - 3306
+    bookmedik:
+        image: jgmonferrer/bookmedik:latest
+        container_name: bookmedik_web
+        environment:
+            - DB_USER=${DB_USER}
+            - DB_PASS=${DB_PASS}
+            - DB_NAME=${DB_NAME}
+            - DB_HOST=${DB_HOST}
+        networks:
+            - backend-bookmedik
+            - frontend-bookmedik
+        ports:
+            - 80:80    
+volumes:
+    bmkmariadb:
+networks:
+    backend-bookmedik:
+    frontend-bookmedik:
